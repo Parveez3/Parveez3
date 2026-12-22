@@ -1,0 +1,137 @@
+{
+  "github": {
+    "username": "Parveez3"
+  },
+  "profile": {
+    "fullName": "Parveez Ahmad Lone",
+    "headerName": "PARVEEZ",
+    "role": "Full-stack & mobile engineer building real-world apps for Kashmir",
+    "location": "Srinagar, India",
+    "photo": "profile/image.png",
+    "photoCrop": {
+      "left": 65,
+      "top": 28,
+      "size": 605
+    },
+    "branch": "main"
+  },
+  "about": [
+    {
+      "message": "feat: building Shifayat Care real-time OPD queue platform",
+      "date": "today",
+      "head": true
+    },
+    {
+      "message": "chore: scaling KupwaraCart hyperlocal ecommerce in production",
+      "date": "this week"
+    },
+    {
+      "message": "feat: shipped dev-brain orchestrator plugin for AI workflows",
+      "date": "last month"
+    },
+    {
+      "message": "init: started full-stack & mobile coding journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "Django", "icon": "django" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "React Native", "icon": "reactnative" },
+    { "name": "Expo", "icon": "expo" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS3", "icon": "css" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" }
+  ],
+  "projects": [
+    {
+      "name": "dev-brain",
+      "url": "https://github.com/Parveez3/dev-brain",
+      "description": "Capability-based orchestrator plugin routing plain-English tasks to the best workflow, skill, agent, or team.",
+      "language": "Markdown",
+      "languageColor": "#083FA1",
+      "tags": ["AI Agents", "Plugins", "Orchestration"]
+    },
+    {
+      "name": "cinematic-login-experience",
+      "url": "https://github.com/Parveez3/cinematic-login-experience",
+      "description": "Interactive 3D login experience built with React, Three.js, Tailwind CSS, and cinematic transitions.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["React", "Three.js", "Tailwind"]
+    },
+    {
+      "name": "modern-portfolio",
+      "url": "https://github.com/Parveez3/modern-portfolio",
+      "description": "Modern cinematic portfolio with scroll-driven frame sequences, 3D spotlight cards, and Framer Motion.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "GSAP", "Framer Motion"]
+    },
+    {
+      "name": "Ecommerce-website",
+      "url": "https://github.com/Parveez3/Ecommerce-website",
+      "description": "Full-stack ecommerce web app powering product catalogs, cart flows, and order management.",
+      "language": "HTML",
+      "languageColor": "#E34F26",
+      "tags": ["Django", "Python", "Ecommerce"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@parveez_ahmad_lone1",
+      "url": "https://www.instagram.com/parveez_ahmad_lone1",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@Parveez3",
+      "url": "https://github.com/Parveez3",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "parveez-ahmad-lone",
+      "url": "https://www.linkedin.com/in/parveez-ahmad-lone-329316288",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "loneparvaiz01@gmail.com",
+      "url": "mailto:loneparvaiz01@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portraitShades": ["#F6EAE5", "#F1D4CD", "#EBAFA7", "#E68278", "#E14644", "#C11218", "#7C080D"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portraitShades": ["#24100F", "#470B0F", "#730F15", "#A61218", "#D91B20", "#F0565A", "#FFA8AA"]
+    }
+  },
+  "languagePalette": {
+    "light": ["#9A0B10", "#E1141A", "#F08A80", "#C85A53", "#F7C6BF", "#6B1B1D"],
+    "dark": ["#FF5A5E", "#E1141A", "#B8292F", "#FF9396", "#7A161A", "#F06E72"]
+  }
+}

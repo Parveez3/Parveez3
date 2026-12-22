@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parveez3 — GitHub Profile Cards Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 60px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #efe7e2;
+      color: #1e0b0c;
+    }
+    .toolbar {
+      max-width: 1840px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar h1 { margin: 0; font-size: 16px; }
+    .toolbar p { margin: 2px 0 0; font-size: 12px; color: #7a5e5a; }
+    .btns { display: flex; gap: 8px; }
+    button {
+      font: inherit;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #d9beb6;
+      background: #fbf3ec;
+      color: #1e0b0c;
+      cursor: pointer;
+    }
+    button.active { background: #e1141a; color: #fff; border-color: #e1141a; }
+    .grid {
+      max-width: 1840px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 896px), 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .pane {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid;
+    }
+    .pane.light {
+      background: #ffffff;
+      border-color: #d0d7de;
+      color: #1f2328;
+    }
+    .pane.dark {
+      background: #0d1117;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+    .pane-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      opacity: 0.72;
+    }
+    .readme {
+      width: 100%;
+      max-width: 896px; /* GitHub profile README content width */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 2%;
+    }
+    .row a, .row img { display: block; }
+    .w100 { width: 100%; height: auto; display: block; }
+    .w49 { width: 49%; }
+    .w49 img { width: 100%; height: auto; display: block; }
+    .w23 { width: 23.5%; }
+    .w23 img { width: 100%; height: auto; display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>Parveez3 Profile Cards — Local Preview</h1>
+      <p>Showing exact GitHub README width (896px) in Light &amp; Dark mode.</p>
+    </div>
+    <div class="btns">
+      <button id="btn-both" class="active" onclick="setView('both')">Side by side</button>
+      <button id="btn-light" onclick="setView('light')">Light only</button>
+      <button id="btn-dark" onclick="setView('dark')">Dark only</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script>
+    const cards = [
+      { type: 'full', name: 'header', alt: 'Header' },
+      { type: 'full', name: 'about', alt: 'About' },
+      { type: 'full', name: 'stack', alt: 'Stack' },
+      { type: 'pair', items: [
+        { name: 'stats', alt: 'Stats' },
+        { name: 'languages', alt: 'Languages' }
+      ]},
+      { type: 'full', name: 'streak', alt: 'Streak' },
+      { type: 'full', name: 'projects-heading', alt: 'Projects heading' },
+      { type: 'pair', items: [
+        { name: 'project-1', url: 'https://github.com/Parveez3/dev-brain', alt: 'dev-brain' },
+        { name: 'project-2', url: 'https://github.com/Parveez3/cinematic-login-experience', alt: 'cinematic-login-experience' }
+      ]},
+      { type: 'pair', items: [
+        { name: 'project-3', url: 'https://github.com/Parveez3/modern-portfolio', alt: 'modern-portfolio' },
+        { name: 'project-4', url: 'https://github.com/Parveez3/Ecommerce-website', alt: 'Ecommerce-website' }
+      ]},
+      { type: 'quad', items: [
+        { name: 'link-1', url: 'https://www.instagram.com/parveez_ahmad_lone1', alt: 'Instagram' },
+        { name: 'link-2', url: 'https://github.com/Parveez3', alt: 'GitHub' },
+        { name: 'link-3', url: 'https://www.linkedin.com/in/parveez-ahmad-lone-329316288', alt: 'LinkedIn' },
+        { name: 'link-4', url: 'mailto:loneparvaiz01@gmail.com', alt: 'Email' }
+      ]},
+      { type: 'full', name: 'footer', alt: 'Footer' }
+    ];
+
+    function renderPane(mode) {
+      const pane = document.createElement('section');
+      pane.className = `pane ${mode}`;
+      pane.id = `pane-${mode}`;
+      pane.innerHTML = `<div class="pane-label">GitHub README — ${mode} mode (896px)</div>`;
+      const wrap = document.createElement('div');
+      wrap.className = 'readme';
+      for (const block of cards) {
+        if (block.type === 'full') {
+          const img = document.createElement('img');
+          img.className = 'w100';
+          img.src = `./profile/cards/${block.name}-${mode}.svg`;
+          img.alt = block.alt;
+          wrap.appendChild(img);
+        } else {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const cls = block.type === 'pair' ? 'w49' : 'w23';
+          for (const item of block.items) {
+            const el = item.url ? document.createElement('a') : document.createElement('div');
+            el.className = cls;
+            if (item.url) { el.href = item.url; el.target = '_blank'; el.rel = 'noreferrer'; }
+            const img = document.createElement('img');
+            img.src = `./profile/cards/${item.name}-${mode}.svg`;
+            img.alt = item.alt;
+            el.appendChild(img);
+            row.appendChild(el);
+          }
+          wrap.appendChild(row);
+        }
+      }
+      pane.appendChild(wrap);
+      return pane;
+    }
+
+    const grid = document.getElementById('grid');
+    grid.appendChild(renderPane('light'));
+    grid.appendChild(renderPane('dark'));
+
+    window.setView = (mode) => {
+      document.querySelectorAll('.btns button').forEach(b => b.classList.remove('active'));
+      document.getElementById(`btn-${mode}`).classList.add('active');
+      document.getElementById('pane-light').classList.toggle('hidden', mode === 'dark');
+      document.getElementById('pane-dark').classList.toggle('hidden', mode === 'light');
+    };
+  </script>
+</body>
+</html>
